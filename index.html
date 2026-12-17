@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ספורט קבלה למופת</title>
+    <!-- טעינת Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- גופן עברי מודרני ונקי -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* אפקט רעידת מסך בבחירה שגויה/מצחיקה */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-10px) rotate(-1deg); }
+            30% { transform: translateX(10px) rotate(1deg); }
+            45% { transform: translateX(-8px) rotate(-1deg); }
+            60% { transform: translateX(8px) rotate(1deg); }
+            75% { transform: translateX(-4px); }
+            90% { transform: translateX(4px); }
+        }
+        .animate-shake {
+            animation: shake 0.55s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* אנימציית כניסה חלקה */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+
+        /* אנימציית דופק לכפתור ההתחלה */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.4); }
+            50% { transform: scale(1.03); box-shadow: 0 15px 30px -5px rgba(245, 158, 11, 0.65); }
+        }
+        .btn-gold-pulse {
+            animation: softPulse 2.2s infinite;
+        }
+
+        /* קונפטי */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 14px;
+            top: -20px;
+            z-index: 50;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- קונטיינר ראשי של המשחק -->
+    <div id="game-wrapper" class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border-4 border-amber-400/90 overflow-hidden relative">
+        
+        <!-- פס עליון דקורטיבי בסגנון מלון -->
+        <div class="bg-gradient-to-l from-slate-900 via-blue-950 to-slate-900 text-amber-300 px-5 py-3 flex items-center justify-between border-b-2 border-amber-400">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🛎️</span>
+                <span class="font-bold text-sm sm:text-base tracking-wide text-amber-200">מלון גרנד-בלגן</span>
+            </div>
+            <!-- כפתור השתקת סאונד -->
+            <button id="mute-btn" onclick="toggleMute()" class="text-xs sm:text-sm bg-slate-800/80 hover:bg-slate-700 text-amber-200 px-3 py-1.5 rounded-full border border-amber-400/40 transition flex items-center gap-1" title="הפעל/השתק צלילים">
+                <span id="mute-icon">🔊</span>
+                <span class="hidden sm:inline">סאונד</span>
+            </button>
+        </div>
+
+        <!-- אזור הסטטוס (מוסתר במסך הפתיחה) -->
+        <div id="hud" class="hidden bg-slate-100 border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- דירוג המלון / מד שפיות -->
+            <div class="flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-bold text-slate-600">דירוג המלון:</span>
+                <div id="stars-display" class="flex text-lg sm:text-xl tracking-tight" title="דירוג הכוכבים של המלון">
+                    ⭐⭐⭐⭐⭐
+                </div>
+            </div>
+            
+            <!-- התקדמות -->
+            <div class="text-xs sm:text-sm font-bold text-blue-900 bg-blue-100 px-3 py-1 rounded-full">
+                אירוע <span id="question-counter">1/8</span>
+            </div>
+
+            <!-- ניקוד -->
+            <div class="flex items-center gap-1.5 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
+                <span class="text-xs sm:text-sm font-bold text-amber-900">ניקוד:</span>
+                <span id="score-display" class="font-black text-amber-700 text-sm sm:text-base">0</span>
+            </div>
+        </div>
+
+        <!-- ==================== מסך פתיחה ==================== -->
+        <div id="start-screen" class="p-6 sm:p-10 text-center animate-fade-in">
+            <div class="inline-block bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-4 border border-amber-300">
+                משמרת בוקר... או לילה... כבר אין זמן 😵‍💫
+            </div>
+            
+            <div class="text-6xl sm:text-7xl mb-3">🏨🛎️</div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-tight mb-3">
+                ספורט קבלה למופת:
+                <span class="block text-transparent bg-clip-text bg-gradient-to-l from-amber-500 to-amber-700">
+                    שרד את המשמרת!
+                </span>
+            </h1>
+            
+            <p class="text-slate-600 text-base sm:text-lg max-w-md mx-auto mb-8 leading-relaxed">
+                הלובי מפוצץ, הטלפון לא מפסיק לצלצל, ולאורחים יש דרישות... יצירתיות במיוחד.
+                בכל סיטואציה עליך לבחור איך להגיב: <strong>בצורה מקצועית</strong> או <strong>לזרום עם הדחף הרגעי</strong>.
+            </p>
+
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-md mx-auto mb-8 text-xs sm:text-sm">
+                <div class="bg-blue-50 p-3 rounded-2xl border border-blue-100">
+                    <div class="text-2xl mb-1">📋</div>
+                    <div class="font-bold text-blue-900">8 סיטואציות</div>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-2xl border border-amber-100">
+                    <div class="text-2xl mb-1">⭐</div>
+                    <div class="font-bold text-amber-900">שמור על 5 כוכבים</div>
+                </div>
+                <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-100">
+                    <div class="text-2xl mb-1">🤣</div>
+                    <div class="font-bold text-emerald-900">גוזמאות מטורפות</div>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="btn-gold-pulse w-full sm:w-auto px-10 py-4 bg-gradient-to-l from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-900 font-black text-xl rounded-2xl transition cursor-pointer border-b-4 border-amber-700 active:border-b-0 active:translate-y-1">
+                התחל משמרת! 🚀
+            </button>
+        </div>
+
+        <!-- ==================== מסך המשחק ==================== -->
+        <div id="quiz-screen" class="hidden p-5 sm:p-8">
+            <!-- כרטיס הסיטואציה -->
+            <div id="situation-card" class="bg-gradient-to-br from-blue-50 to-slate-50 border-2 border-blue-100 rounded-2xl p-5 sm:p-6 mb-6 relative">
+                <div class="flex items-start gap-4">
+                    <div id="guest-emoji" class="text-4xl sm:text-5xl bg-white p-3 rounded-2xl shadow-sm border border-slate-100 shrink-0">
+                        🚿
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1" id="situation-tag">
+                            סיטואציה בלובי
+                        </div>
+                        <h2 id="question-text" class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug">
+                            טוען סיטואציה...
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- כפתורי אפשרויות -->
+            <div id="options-container" class="flex flex-col gap-3">
+                <!-- נוצר דינמית ב-JS -->
+            </div>
+
+            <!-- תיבת תגובה (Feedback) -->
+            <div id="feedback-box" class="hidden mt-6 rounded-2xl p-5 border-2 animate-fade-in">
+                <div class="flex items-center gap-3 mb-2">
+                    <span id="feedback-icon" class="text-3xl"></span>
+                    <h3 id="feedback-title" class="text-xl font-black"></h3>
+                </div>
+                <p id="feedback-text" class="text-slate-700 text-base leading-relaxed mb-5"></p>
+                
+                <button id="next-btn" onclick="nextQuestion()" class="w-full py-3.5 bg-slate-900 hover:bg-blue-950 text-amber-300 font-bold text-lg rounded-xl transition cursor-pointer shadow-md border-b-4 border-slate-700 active:border-b-0 active:translate-y-1">
+                    לסיטואציה הבאה ⬅️
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== מסך סיום ==================== -->
+        <div id="end-screen" class="hidden p-6 sm:p-10 text-center animate-fade-in">
+            <div id="end-emoji" class="text-7xl mb-3">🏆</div>
+            <div class="text-sm font-bold text-amber-700 uppercase tracking-wide mb-1">המשמרת הסתיימה!</div>
+            <h2 id="end-title" class="text-3xl sm:text-4xl font-black text-slate-900 mb-3">
+                פקיד הקבלה של השנה
+            </h2>
+            <p id="end-desc" class="text-slate-600 text-base sm:text-lg max-w-md mx-auto mb-6 leading-relaxed">
+                שרדת בכבוד!
+            </p>
+
+            <!-- סיכום נתונים -->
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 max-w-sm mx-auto mb-8 grid grid-cols-2 gap-4">
+                <div>
+                    <div class="text-xs font-bold text-slate-500 mb-1">ניקוד סופי</div>
+                    <div id="final-score" class="text-3xl font-black text-blue-900">0</div>
+                </div>
+                <div class="border-r border-slate-200">
+                    <div class="text-xs font-bold text-slate-500 mb-1">דירוג המלון שנשאר</div>
+                    <div id="final-stars" class="text-xl font-black text-amber-500 mt-1">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="btn-gold-pulse w-full sm:w-auto px-10 py-4 bg-gradient-to-l from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-900 font-black text-xl rounded-2xl transition cursor-pointer border-b-4 border-amber-700 active:border-b-0 active:translate-y-1">
+                שחק שוב 🔄
+            </button>
+        </div>
+
+    </div>
+
+    <p class="text-blue-200/70 text-xs mt-4 text-center">
+        נבנה באהבה לכל פקידי הקבלה ששומרים על חיוך גם כשבא להם לצרוח למזרן הים 🛎️
+    </p>
+
+    <script>
+        // ======================== מאגר הסיטואציות ========================
+        const situations = [
+            {
+                emoji: "🩱",
+                tag: "דרמה בחדר האוכל",
+                question: "אורח מנסה להיכנס לחדר האוכל בבגד ים רטוב וללא לבוש מלא, בזמן שבחצר רואים ש\"הסנדלר הולך יחף\" ואף אחד לא עוצר אותו.",
+                options: [
+                    {
+                        text: "עוטפים אותו במפת שולחן של חדר האוכל ושולחים אותו לסיבוב עם הסנדלר שהולך יחף כדי שילמדו ביחד על קוד לבוש.",
+                        isCorrect: false,
+                        feedback: "המפה נקרעה באמצע הלובי, והסנדלר היחף עשה לכם פרצוף של 'אני בכלל בחופש'. חדר האוכל עדיין בבלגן!"
+                    },
+                    {
+                        text: "מגישים לו מפית בד ענקית ואומרים: \"אחלה טוגה רומית! רק תתפוס מקום ליד הפינה\".",
+                        isCorrect: false,
+                        feedback: "האורח התיישב ליד שולחן של משפחה חגיגית וניסה להושיט יד לקרואסונים עם בגד ים נוטף כלור."
+                    },
+                    {
+                        text: "מסבירים לו בנימוס ובחיוך על קוד הלבוש בחדר האוכל ומציעים לו לעלות לחדר להתנגב ולהתלבש קודם לפני האוכל.",
+                        isCorrect: true,
+                        feedback: "מקצועי ושירותי! הסברת יפה בלי להביך, האורח עלה להתלבש, וחדר האוכל נשאר נקי ומכובד."
+                    }
+                ]
+            },
+            {
+                emoji: "📶",
+                tag: "תקלות Wi-Fi",
+                question: "אורח מתעקש שאין לו אינטרנט ושואל בזעם מה הסיסמא של הוויפי, למרות שהרשת שלנו היא בכלל ללא סיסמא (פתוחה לכולם).",
+                options: [
+                    {
+                        text: "אומרים לו שהסיסמא היא תרגיל חשבון מסובך: \"שורש של 144 כפול 17 פחות מספר החדר שלך, ואז תלחץ על אנטר\".",
+                        isCorrect: false,
+                        feedback: "האורח הוציא מחשבון, הזיע חצי שעה מול הקבלה, ואז גילה שהרשת פתוחה ודרש פיצוי על כאב ראש מתמטי."
+                    },
+                    {
+                        text: "מנסים \"לשדר וויפי\" דרך מנפנף של הים ומבטיחים לו שכל נפנוף מעלה את הקליטה בעוד פס.",
+                        isCorrect: false,
+                        feedback: "אחרי 50 נפנופים אין לאורח קליטה, אבל לך יש שריר ביד של שחקן טניס מקצועי."
+                    },
+                    {
+                        text: "מסבירים בנימוס שהרשת שלנו ללא סיסמא, ומנחים אותו לבחור את הרשת הפתוחה של המלון ולהתחבר ישירות.",
+                        isCorrect: true,
+                        feedback: "פשוט, ברור ושירותי! האורח התחבר תוך שנייה, נרגע, והלך לראות סרטון בלי להטריד את הקבלה."
+                    }
+                ]
+            },
+            {
+                emoji: "🔊",
+                tag: "תלונות רעש",
+                question: "אורח יורד לקבלה באמצע הלילה ומתלונן שהשכן בחדר הסמוך נוחר בעוצמה של מסוק קרב.",
+                options: [
+                    {
+                        text: "מוסרים לו מטאטא ואומרים לו: \"תדפוק לו חזק בקיר כל 5 דקות עד שהוא יתרגל לקצב\".",
+                        isCorrect: false,
+                        feedback: "עכשיו יש שני אורחים ערים שדופקים אחד לשני בקיר בקצב של דרבוקה. כל הקומה על הרגליים."
+                    },
+                    {
+                        text: "מציעים לו להיכנס לשכן וללחוש לו באוזן \"ששש\" באהבה.",
+                        isCorrect: false,
+                        feedback: "השכן התעורר בבהלה וחשב שמדובר ברוח רפאים. המשטרה בדרך."
+                    },
+                    {
+                        text: "מתנצלים על חוסר הנוחות, מציעים אטמי אוזניים איכותיים ומעבר לחדר חלופי שקט יותר אם יש זמינות.",
+                        isCorrect: true,
+                        feedback: "פתרון של 5 כוכבים! האורח עבר לחדר שקט, ישן כמו תינוק, ובבוקר ביקש ללחוץ לך את היד."
+                    }
+                ]
+            }
+        ];
+
+        // ======================== משתני מצב המשחק ========================
+        let currentIndex = 0;
+        let score = 0;
+        let stars = 5;
+        let isMuted = false;
+        let audioCtx = null;
+
+        // ======================== מערכת סאונד (Web Audio API) ========================
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (isMuted) return;
+            try {
+                initAudio();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    // צליל פעמון קבלה נעים (דו-מי-סול)
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                    oscillator.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+                    oscillator.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
+                    gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
+                    oscillator.start(audioCtx.currentTime);
+                    oscillator.stop(audioCtx.currentTime + 0.55);
+                } else if (type === 'wrong') {
+                    // צליל באזר מצחיק/נמוך
+                    oscillator.type = 'sawtooth';
+                    oscillator.frequency.setValueAtTime(190, audioCtx.currentTime);
+                    oscillator.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.35);
+                    gainNode.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+                    oscillator.start(audioCtx.currentTime);
+                    oscillator.stop(audioCtx.currentTime + 0.35);
+                } else if (type === 'bell') {
+                    // דינג! פעמון קבלה לפתיחת משחק
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(1046.5, audioCtx.currentTime);
+                    gainNode.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+                    oscillator.start(audioCtx.currentTime);
+                    oscillator.stop(audioCtx.currentTime + 0.6);
+                }
+            } catch (e) {
+                // התעלמות במקרה של חסימת אודיו בדפדפן
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            document.getElementById('mute-icon').textContent = isMuted ? '🔇' : '🔊';
+        }
+
+        // ======================== אפקט קונפטי ========================
+        function triggerConfetti() {
+            const colors = ['#f59e0b', '#3b82f6', '#10b981', '#ef4444', '#fbbf24'];
+            for (let i = 0; i < 32; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 3200);
+            }
+        }
+
+        // ======================== ניהול המשחק ========================
+        function startGame() {
+            playSound('bell');
+            currentIndex = 0;
+            score = 0;
+            stars = 5;
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('hud').classList.remove('hidden');
+
+            updateHUD();
+            loadQuestion();
+        }
+
+        function updateHUD() {
+            document.getElementById('score-display').textContent = score;
+            document.getElementById('question-counter').textContent = `${currentIndex + 1}/${situations.length}`;
+            
+            let starsStr = '';
+            for (let i = 0; i < 5; i++) {
+                starsStr += i < stars ? '⭐' : '▫️';
+            }
+            document.getElementById('stars-display').textContent = starsStr;
+        }
+
+        // ערבוב מערך כדי שהתשובה הנכונה לא תהיה באותו מקום
+        function shuffleArray(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function loadQuestion() {
+            const current = situations[currentIndex];
+            document.getElementById('guest-emoji').textContent = current.emoji;
+            document.getElementById('situation-tag').textContent = current.tag;
+            document.getElementById('question-text').textContent = current.question;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            // הסתרת תיבת הפידבק
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            const shuffledOptions = shuffleArray(current.options);
+            const letters = ['א', 'ב', 'ג', 'ד'];
+
+            shuffledOptions.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-right p-4 bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 rounded-2xl transition flex items-start gap-3 shadow-sm cursor-pointer active:scale-[0.99]";
+                btn.innerHTML = `
+                    <span class="bg-blue-900 text-amber-300 font-black w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-sm mt-0.5">${letters[idx]}</span>
+                    <span class="text-slate-800 font-semibold text-base sm:text-lg leading-snug">${opt.text}</span>
+                `;
+                btn.onclick = () => selectOption(btn, opt);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(clickedBtn, opt) {
+            // השבתת כל הכפתורים לאחר הבחירה
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => {
+                b.disabled = true;
+                b.classList.add('opacity-70', 'cursor-default');
+                b.classList.remove('hover:bg-amber-50', 'hover:border-amber-400');
+            });
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackText = document.getElementById('feedback-text');
+            const wrapper = document.getElementById('game-wrapper');
+
+            clickedBtn.classList.remove('opacity-70');
+
+            if (opt.isCorrect) {
+                score += 100;
+                playSound('correct');
+                triggerConfetti();
+
+                clickedBtn.classList.add('bg-emerald-50', 'border-emerald-500', 'ring-2', 'ring-emerald-200');
+                feedbackBox.className = "mt-6 rounded-2xl p-5 border-2 bg-emerald-50 border-emerald-400 animate-fade-in";
+                feedbackIcon.textContent = "✅";
+                feedbackTitle.textContent = "בחירה מקצועית מעולה! (+100 נק')";
+                feedbackTitle.className = "text-xl font-black text-emerald-800";
+            } else {
+                if (stars > 0) stars--;
+                playSound('wrong');
+
+                // רעידת מסך
+                wrapper.classList.remove('animate-shake');
+                void wrapper.offsetWidth; // ריסט לאנימציה
+                wrapper.classList.add('animate-shake');
+
+                clickedBtn.classList.add('bg-rose-50', 'border-rose-500', 'ring-2', 'ring-rose-200');
+                feedbackBox.className = "mt-6 rounded-2xl p-5 border-2 bg-rose-50 border-rose-400 animate-fade-in";
+                feedbackIcon.textContent = "💥";
+                feedbackTitle.textContent = "אופס! ירד כוכב למלון...";
+                feedbackTitle.className = "text-xl font-black text-rose-800";
+            }
+
+            feedbackText.textContent = opt.feedback;
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = currentIndex < situations.length - 1 ? "לסיטואציה הבאה ⬅️" : "לסיכום המשמרת 🏆";
+
+            updateHUD();
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < situations.length) {
+                updateHUD();
+                loadQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+
+        function showEndScreen() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('hud').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            let starsStr = '';
+            for (let i = 0; i < 5; i++) {
+                starsStr += i < stars ? '⭐' : '▫️';
+            }
+            document.getElementById('final-stars').textContent = starsStr;
+
+            const endEmoji = document.getElementById('end-emoji');
+            const endTitle = document.getElementById('end-title');
+            const endDesc = document.getElementById('end-desc');
+
+            if (score >= 700) {
+                triggerConfetti();
+                endEmoji.textContent = "🏆";
+                endTitle.textContent = "פקיד הקבלה של השנה!";
+                endDesc.textContent = "בלתי יאומן! שרדת את כל ההזיות של האורחים עם חיוך של מיליון דולר. מגיעה לך העלאה, סוויטה ופינה שקטה לשתות בה קפה!";
+            } else if (score >= 400) {
+                endEmoji.textContent = "😅";
+                endTitle.textContent = "שורד משמרות מצטיין";
+                endDesc.textContent = "פעם-פעמיים בא לך לזרוק דלי מים על אורח, ואפשר להבין אותך לגמרי. המלון עדיין עומד, הכוכבים יחזרו בקרוב!";
+            } else {
+                endEmoji.textContent = "🌵";
+                endTitle.textContent = "מפוטר באהבה – לך לעבוד בגינון!";
+                endDesc.textContent = "עשית לאורחים בית ספר להומור שחור, אבל המנכ\"ל נאלץ לנתק את הטלפון בגלל כמות התלונות. בהצלחה עם הממטרות!";
+            }
+        }
+    </script>
+</body>
+</html>
