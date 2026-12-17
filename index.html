@@ -378,7 +378,7 @@
     </header>
 
     <div class="hud">
-      <div class="pill" id="qCounter">אירוע 1 / 8</div>
+      <div class="pill" id="qCounter">אירוע 1 / 12</div>
       <div class="pill" id="scoreCounter">נקודות: 0</div>
       <button class="sound-btn" id="soundToggle" type="button">🔊 סאונד פועל</button>
     </div>
@@ -391,13 +391,17 @@
   </div>
 
   <script>
-    // ========= משתני מצב המשחק =========
     const questions = [
       {
         emoji: "🚿",
         title: 'אורח מתעקש על עזיבה מאוחרת ב-16:00 כי "הוא חייב להתקלח אחרי הים". מה עושים?',
         desc: "המלון בתפוסה מלאה והחדר משובץ לאורחים הבאים.",
         options: [
+          {
+            text: 'בודקים זמינות במערכת, מתקשרים למנהל/ת משמרת ומציעים פתרון מסודר כמו מקלחת ספא/ציבורית או עזיבה מאוחרת לפי הנוהל.',
+            correct: true,
+            feedback: "בול! בודקים אפשרות מול האחראי/ת ומציעים חלופה מקצועית בלי דרמות מיותרות."
+          },
           {
             text: 'מגישים לו מגבון לח בריח לימון מהמטוס ומסבירים שזה הדבר הכי יוקרתי שיש לנו.',
             correct: false,
@@ -406,17 +410,12 @@
           {
             text: 'זורקים עליו דלי מים קרים מהעציץ בלובי וצועקים: "הנה, התקלחת!"',
             correct: false,
-            feedback: "מבחינת רענון – עבד. מבחינת חוקי עבודה והיגיינה – זומנת לשיחת בירור לפני פתיחת הדלת."
+            feedback: "מבחינת רענון – עבד. מבחינת נהלים והיגיינה – זומנת לשיחת בירור לפני פתיחת הדלת."
           },
           {
             text: 'שולחים אותו לשחות בים עוד שעה וחצי ואז לבוא ישר לרכבת.',
             correct: false,
             feedback: "הוא חזר עם מלח בשיער ומזוודה רטובה. זה לא פותר את בעיית החדר."
-          },
-          {
-            text: 'בודקים זמינות במערכת, מתקשרים למנהל/ת משמרת ומציעים פתרון מסודר כמו מקלחת ספא/ציבורית או עזיבה מאוחרת לפי הנוהל.',
-            correct: true,
-            feedback: "בול! בודקים אפשרות מול האחראי/ת ומציעים חלופה מקצועית בלי דרמות מיותרות."
           }
         ]
       },
@@ -487,6 +486,99 @@
         ]
       },
       {
+        emoji: "👨‍👩‍👧‍👦",
+        title: 'בהזמנה רשום "זוג", אבל לדלפק מגיעים זוג + 18 ילדים שממלאים את כל הלובי. הם לא הזמינו סוויטה אלא חדר מעפן ממש, מסתכלים בעיני עגל ושואלים: "מה הבעיה? אנחנו נצטופף!" ולא מוכנים לשלם או לשדרג.',
+        desc: "חדר קטן ומעפן, 18 זוגות נעליים בכניסה, וחשש כבד לקריסה מבנית של המזרן.",
+        options: [
+          {
+            text: 'מסבירים בנימוס ובנחישות את מגבלת התפוסה והבטיחות של החדר, ומציעים שדרוג או תוספת חדרים בתשלום לפי הנהלים.',
+            correct: true,
+            feedback: "אלופה! עומדים על הנהלים והבטיחות של החדר בלי להישבר מול עיני העגל."
+          },
+          {
+            text: 'מחלקים לכל ילד כרית נוי מהלובי ואומרים להם לבנות מחנה מתחת לשולחן של הקפה.',
+            correct: false,
+            feedback: "המחנה היה מרשים ארכיטקטונית, אבל קב״ט המלון לא התרשם."
+          },
+          {
+            text: 'אומרים לאבא: "אין בעיה, רק תמספרו את הילדים בטוש כדי שנדע מי חוזר הביתה בסוף החופשה."',
+            correct: false,
+            feedback: "הרעיון פרקטי מדי בשביל שירות לקוחות."
+          },
+          {
+            text: 'שואלים אותם אם הם סגורים על זה שהחדר המעפן הזה הוא מקום טוב ל-20 נפשות, ומזכירים שאין אישור להכניס מעבר לתפוסה.',
+            correct: false,
+            feedback: "האמת כואבת לפעמים, אבל משמרת קבלה היא לא מקום לוויכוחי צפיפות."
+          }
+        ]
+      },
+      {
+        emoji: "🏖️",
+        title: 'אורחים במלון "הכל כלול" רוצים להזמין את כל המשפחה המורחבת לצהריים ולבריכה ולא מבינים: "מה זאת אומרת אי אפשר להיכנס אם הם לא אורחים?!"',
+        desc: "במלון הכל כלול הכניסה והאוכל מיועדים לאורחים רשומים בלבד, והמשפחה כבר חונה בחוץ.",
+        options: [
+          {
+            text: 'מסבירים בנימוס שמדובר במלון הכל כלול והכניסה מותרת לאורחים רשומים בלבד, ובודקים אם קיימת אפשרות לרכישת כרטיס יום/אירוח לפי הנוהל.',
+            correct: true,
+            feedback: "בול! שומרים על הנהלים והתפוסה ומציעים פתרון רשמי אם המלון מאפשר."
+          },
+          {
+            text: 'מדביקים לכל הדודים והבני דודים מדבקה של "אורח כבוד" ואומרים להם לאכול מהר לפני שהמנהל ימצמץ.',
+            correct: false,
+            feedback: "השניצלים נגמרו תוך ארבע דקות והמערכת לא מכירה בדרגת אורח כבוד."
+          },
+          {
+            text: 'אומרים להם: "מעולה, תביאו גם את השכנים מהקומה השלישית, נעשה מסיבת הכל כלול."',
+            correct: false,
+            feedback: "נשמע כיף לרגע, עד שצריך להסביר את זה לתפעול ולחדר האוכל."
+          }
+        ]
+      },
+      {
+        emoji: "🕍",
+        title: 'יום שבת. אורח מתעקש לקבל עזיבה מאוחרת עד הערב בלי תשלום: "מה פתאום לשלם?! שבת היום, אנחנו צדיקים וכל העולם שייך לנו!"',
+        desc: "החדר מוזמן לכניסה חדשה והמדיניות של המלון לא משתנה לפי תירוצים.",
+        options: [
+          {
+            text: 'עונים בנימוס ובקור רוח שמדיניות העזיבה והתשלום חלה על כולם, ובודקים מול אחראי/ת המשמרת מה אפשרי לפי התפוסה.',
+            correct: true,
+            feedback: "קור רוח ברזל! לא נגררים לוויכוחים ונשארים ענייניים ושירותיים."
+          },
+          {
+            text: 'עונים: "העולם אולי שלכם, אבל החדר הזה שייך למערכת ההזמנות עד 11:00."',
+            correct: false,
+            feedback: "משפט מחץ של קבלה, אבל לא מקדם את הטיפול בחדר."
+          },
+          {
+            text: 'מתחילים למדוד בידיים את אורך הסרט של העצבים כדי להחליט אם הוא נמתח עד מוצאי שבת.',
+            correct: false,
+            feedback: "הסרט מתוח לגמרי, אבל משמרת היא לא זמן למדידות דרמטיות."
+          }
+        ]
+      },
+      {
+        emoji: "🤝",
+        title: 'אורח דורש שדרוג בחינם וטוען: "תן לי שדרוג עכשיו, אני והמנכ״ל למדנו יחד בגן חובה והוא חייב לי טובה!"',
+        desc: "אין שום אישור לשדרוג חינם, והדרישה מלווה בפרצוף מתנשא שמעורר חשק לקפוץ עם סרט.",
+        options: [
+          {
+            text: 'בודקים אם קיים נוהל/אישור לשדרוגים ומפנים בנימוס למנהל/ת המשמרת או למדיניות השדרוגים הרשמית.',
+            correct: true,
+            feedback: "נקי, חכם ובלי ליפול לפרובוקציות. תמיד עובדים לפי ההרשאות והנהלים."
+          },
+          {
+            text: 'שואלים אותו איזה צבע גואש הוא הכי אהב בגן חובה ומציעים לו מדבקה של כוכב במקום שדרוג.',
+            correct: false,
+            feedback: "עוקצני ומדויק, רק עלול להדליק עוד יותר את האורח."
+          },
+          {
+            text: 'מדמיינים סרט מצויר שבו הוא עף מהלובי על כנפי הגן חובה, וחוזרים לחייך בנימוס.',
+            correct: false,
+            feedback: "הדמיון עבד שעות נוספות, העיקר שהחיוך נשמר מול הדלפק."
+          }
+        ]
+      },
+      {
         emoji: "🔑",
         title: 'אורחת חוזרת ב-02:30 בלילה וטוענת: "המפתח לא פותח את הסוויטה, כנראה החלפתם לי את הקומה."',
         desc: "בפועל היא עומדת מול דלת של חדר אחר בכלל.",
@@ -509,24 +601,24 @@
         ]
       },
       {
-        emoji: "⏰",
-        title: 'אורח מתקשר לקבלה ב-06:15 בבוקר ושואל: "סליחה, השמש כבר זרחה או שזה רק תאורה של המלון?"',
-        desc: "משמרת לילה לקראת סיום, והעייפות מורגשת באוויר.",
+        emoji: "📱",
+        title: 'אורח חוזר בפעם הרביעית כי "הכרטיס מפתח נמחק שוב", בזמן שהכרטיס מוצמד ישירות למגנט של האייפון שלו.',
+        desc: "כל פעם הוא מוציא את הכרטיס מתוך הקייס המגנטי ושואל מה קרה למערכת.",
         options: [
           {
-            text: 'עונים בנימוס ובחיוך שזה באמת הבוקר ומציעים מידע אם צריך משהו.',
+            text: 'מקודדים כרטיס חדש ומסבירים בעדינות שמגנטים של טלפון או ארנק עלולים למחוק את הכרטיס.',
             correct: true,
-            feedback: "יפה מאוד! שומרים על קור רוח גם מול שאלות של שש בבוקר."
+            feedback: "שירותי וחוסך עוד חמש הליכות ללובי."
           },
           {
-            text: 'עונים בלחישה דרמטית: "אל תסתכל החוצה, זה פרוג׳קטור של ההנהלה."',
+            text: 'מציעים לו להדביק את הכרטיס למגנט של המקרר בחדר כדי שיתחזק.',
             correct: false,
-            feedback: "הוא האמין לזה חמש דקות ואז בדק בתחזית."
+            feedback: "המקרר לא קורא כרטיסים, וגם הדלת עדיין סגורה."
           },
           {
-            text: 'אומרים לו שהשמש בהזמנה מראש ושהוא צריך לשלם תוספת על אור יום.',
+            text: 'עושים טקס גירוש מגנטים מעל הדלפק ומכריזים שהטלפון מנודה.',
             correct: false,
-            feedback: "רעיון עסקי מדהים, אבל לצערנו השמש עדיין שייכת לכולם."
+            feedback: "דרמטי מאוד, אבל הכרטיס עדיין צריך קידוד חדש."
           }
         ]
       },
@@ -583,297 +675,4 @@
     const gameContent = document.getElementById("gameContent");
     const qCounter = document.getElementById("qCounter");
     const scoreCounter = document.getElementById("scoreCounter");
-    const progressBar = document.getElementById("progressBar");
-    const soundToggle = document.getElementById("soundToggle");
-    const appEl = document.getElementById("app");
-
-    // ========= מערכת סאונד (Web Audio API) =========
-    function playTone(type) {
-      if (!soundEnabled) return;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      if (type === "ok") {
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-        osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.09);
-        osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.18);
-        gain.gain.setValueAtTime(0.14, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.35);
-      } else {
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(210, ctx.currentTime);
-        osc.frequency.linearRampToValueAtTime(125, ctx.currentTime + 0.28);
-        gain.gain.setValueAtTime(0.12, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.3);
-      }
-    }
-
-    function launchConfetti() {
-      const colors = ["#d4af37", "#0c1f3f", "#16a34a", "#f59e0b", "#2563eb"];
-      for (let i = 0; i < 36; i++) {
-        const piece = document.createElement("div");
-        piece.className = "confetti-piece";
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.background = colors[i % colors.length];
-        piece.style.animationDuration = (1.8 + Math.random() * 1.2) + "s";
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 3100);
-      }
-    }
-
-    soundToggle.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundToggle.textContent = soundEnabled ? "🔊 סאונד פועל" : "🔇 מושתק";
-    });
-
-    function updateHud() {
-      qCounter.textContent = `אירוע ${Math.min(currentIndex + 1, questions.length)} / ${questions.length}`;
-      scoreCounter.textContent = `נקודות: ${score}`;
-      const pct = (currentIndex / questions.length) * 100;
-      progressBar.style.width = `${pct}%`;
-    }
-
-    function renderQuestion() {
-      updateHud();
-      const q = questions[currentIndex];
-      const letters = ["א", "ב", "ג", "ד"];
-
-      gameContent.innerHTML = `
-        <div class="scene-box">
-          <span class="scene-emoji">${q.emoji}</span>
-          <h2 class="scene-title">${q.title}</h2>
-          <p class="scene-desc">${q.desc}</p>
-        </div>
-        <div class="options" id="optionsContainer">
-          ${q.options.map((opt, idx) => `
-            <button class="opt-btn" type="button" data-idx="${idx}">
-              <span class="letter">${letters[idx]}</span>
-              <span>${opt.text}</span>
-            </button>
-          `).join("")}
-        </div>
-        <div class="feedback" id="feedbackBox"></div>
-        <div class="next-row" id="nextRow">
-          <button class="primary-btn" id="nextBtn" type="button">
-            ${currentIndex === questions.length - 1 ? "לסיום המשמרת 🏁" : "לאירוע הבא ←"}
-          </button>
-        </div>
-      `;
-
-      const buttons = gameContent.querySelectorAll(".opt-btn");
-      const feedbackBox = document.getElementById("feedbackBox");
-      const nextRow = document.getElementById("nextRow");
-      const nextBtn = document.getElementById("nextBtn");
-
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.idx);
-          const chosen = q.options[idx];
-
-          buttons.forEach((b, bIdx) => {
-            b.disabled = true;
-            if (q.options[bIdx].correct) {
-              b.classList.add("correct");
-            } else if (bIdx === idx && !chosen.correct) {
-              b.classList.add("wrong");
-            }
-          });
-
-          feedbackBox.classList.add("show");
-          if (chosen.correct) {
-            score += 1;
-            scoreCounter.textContent = `נקודות: ${score}`;
-            feedbackBox.classList.add("ok");
-            feedbackBox.classList.remove("bad");
-            feedbackBox.innerHTML = `<strong>מעולה!</strong> ${chosen.feedback}`;
-            playTone("ok");
-          } else {
-            feedbackBox.classList.add("bad");
-            feedbackBox.classList.remove("ok");
-            feedbackBox.innerHTML = `<strong>הצחקת, אבל לא במשמרת:</strong> ${chosen.feedback}`;
-            playTone("bad");
-            appEl.classList.remove("shake");
-            void appEl.offsetWidth;
-            appEl.classList.add("shake");
-          }
-
-          nextRow.classList.add("show");
-        });
-      });
-
-      nextBtn.addEventListener("click", () => {
-        currentIndex += 1;
-        if (currentIndex < questions.length) {
-          renderQuestion();
-        } else {
-          renderEnd();
-        }
-      });
-    }
-
-    function getRank(pts, total) {
-      if (pts === total) {
-        return {
-          title: "אלוף/ת הקבלה של המלון 👑",
-          msg: "שרדת את כל הסיטואציות בלי לזרוק דלי מים ובלי לתת לארנב לנהל את הלובי. קידום מיידי למשמרת לילה עם קפה משובח."
-        };
-      }
-      if (pts >= 5) {
-        return {
-          title: "שרד/ת את המשמרת בכבוד ✨",
-          msg: "יש לך קור רוח, חוש הומור ויכולת לעמוד מול בקשות יצירתיות. כמעט חסין/ה לכל הפתעות הלובי."
-        };
-      }
-      return {
-        title: "נשלח/ת לגינון (עם עציץ אחד) 🌿",
-        msg: "הבדיחות היו מצחיקות, אבל הצוות מבקש שתקחי אוויר ליד העציץ בלובי לפני האורח הבא."
-      };
-    }
-
-    function renderEnd() {
-      progressBar.style.width = "100%";
-      qCounter.textContent = `הסתיים (${questions.length} / ${questions.length})`;
-      const rank = getRank(score, questions.length);
-      if (score >= 5) launchConfetti();
-
-      const shareText = `סיימתי את "ספורט קבלה למופת" עם ${score}/${questions.length} נקודות – תואר: ${rank.title}. בואו נראה אם תשרדו את המשמרת!`;
-
-      gameContent.innerHTML = `
-        <div class="end-box">
-          <div class="badge-top">סיכום משמרת</div>
-          <div class="score-big">${score} / ${questions.length}</div>
-          <div class="rank-badge">${rank.title}</div>
-          <p class="end-msg">${rank.msg}</p>
-          <div class="btn-group">
-            <button class="primary-btn" id="restartBtn" type="button">שחק שוב 🔄</button>
-            <button class="secondary-btn" id="copyShareBtn" type="button">העתק טקסט לחברים 📋</button>
-          </div>
-          <p id="copyStatus" style="margin-top:12px;font-size:13px;color:var(--ok);font-weight:700;"></p>
-        </div>
-      `;
-
-      document.getElementById("restartBtn").addEventListener("click", () => {
-        currentIndex = 0;
-        score = 0;
-        renderQuestion();
-      });
-
-      document.getElementById("copyShareBtn").addEventListener("click", async () => {
-        const statusEl = document.getElementById("copyStatus");
-        try {
-          await navigator.clipboard.writeText(shareText);
-          statusEl.textContent = "הטקסט הועתק! אפשר להדביק בווטסאפ.";
-        } catch {
-          statusEl.textContent = shareText;
-        }
-      });
-    }
-
-    renderQuestion();
-  </script>
-</body>
-</html>
-      {
-        emoji: "👨‍👩‍👧‍👦",
-        title: 'בהזמנה רשום "זוג", אבל לדלפק מגיעים זוג + 18 ילדים שממלאים את כל הלובי. הם לא הזמינו סוויטה אלא חדר מעפן ממש, מסתכלים בעיני עגל ושואלים: "מה הבעיה? אנחנו נצטופף!" ולא מוכנים לשלם או לשדרג.',
-        desc: "חדר קטן ומעפן, 18 זוגות נעליים בכניסה, וחשש כבד לקריסה מבנית של המזרן.",
-        options: [
-          {
-            text: 'מסבירים בנימוס ובנחישות את מגבלת התפוסה והבטיחות של החדר, ומציעים שדרוג או תוספת חדרים בתשלום לפי הנהלים.',
-            correct: true,
-            feedback: "אלופה! עומדים על הנהלים והבטיחות של החדר בלי להישבר מול עיני העגל."
-          },
-          {
-            text: 'מחלקים לכל ילד כרית נוי מהלובי ואומרים להם לבנות מחנה מתחת לשולחן של הקפה.',
-            correct: false,
-            feedback: "המחנה היה מרשים ארכיטקטונית, אבל קב״ט המלון לא התרשם."
-          },
-          {
-            text: 'אומרים לאבא: "אין בעיה, רק תמספרו את הילדים בטוש כדי שנדע מי חוזר הביתה בסוף החופשה."',
-            correct: false,
-            feedback: "הרעיון פרקטי מדי בשביל שירות לקוחות."
-          },
-          {
-            text: 'שואלים אותם אם הם סגורים על זה שהחדר המעפן הזה הוא מקום טוב ל-20 נפשות, ומזכירים שאין אישור להכניס מעבר לתפוסה.',
-            correct: false,
-            feedback: "האמת כואבת לפעמים, אבל משמרת קבלה היא לא מקום לוויכוחי צפיפות."
-          }
-        ]
-      },
-      {
-        emoji: "🍽️",
-        title: 'אורחים במלון "הכל כלול" רוצים להזמין את כל המשפחה המורחבת לצהריים ולבריכה ולא מבינים: "מה זאת אומרת אי אפשר להיכנס אם הם לא אורחים?!"',
-        desc: "במלון הכל כלול הכניסה והאוכל מיועדים לאורחים רשומים בלבד, והמשפחה כבר חונה בחוץ.",
-        options: [
-          {
-            text: 'מסבירים בנימוס שמדובר במלון הכל כלול והכניסה מותרת לאורחים רשומים בלבד, ובודקים אם קיימת אפשרות לרכישת כרטיס יום/אירוח לפי הנוהל.',
-            correct: true,
-            feedback: "בול! שומרים על הנהלים והתפוסה ומציעים פתרון רשמי אם המלון מאפשר."
-          },
-          {
-            text: 'מדביקים לכל הדודים והבני דודים מדבקה של "אורח כבוד" ואומרים להם לאכול מהר לפני שהמנהל ימצמץ.',
-            correct: false,
-            feedback: "השניצלים נגמרו תוך ארבע דקות והמערכת לא מכירה בדרגת אורח כבוד."
-          },
-          {
-            text: 'אומרים להם: "מעולה, תביאו גם את השכנים מהקומה השלישית, נעשה מסיבת הכל כלול."',
-            correct: false,
-            feedback: "נשמע כיף לרגע, עד שצריך להסביר את זה לתפעול ולחדר האוכל."
-          }
-        ]
-      },
-      {
-        emoji: "🕍",
-        title: 'יום שבת. אורח מתעקש לקבל עזיבה מאוחרת עד הערב בלי תשלום: "מה פתאום לשלם?! שבת היום, אנחנו צדיקים וכל העולם שייך לנו!"',
-        desc: "החדר מוזמן לכניסה חדשה והמדיניות של המלון לא משתנה לפי תירוצים.",
-        options: [
-          {
-            text: 'עונים בנימוס ובקור רוח שמדיניות העזיבה והתשלום חלה על כולם, ובודקים מול אחראי/ת המשמרת מה אפשרי לפי התפוסה.',
-            correct: true,
-            feedback: "קור רוח ברזל! לא נגררים לוויכוחים ונשארים ענייניים ושירותיים."
-          },
-          {
-            text: 'עונים: "העולם אולי שלכם, אבל החדר הזה שייך למערכת ההזמנות עד 11:00."',
-            correct: false,
-            feedback: "משפט מחץ של חדר המורים/הקבלה, אבל לא מקדם את הטיפול בחדר."
-          },
-          {
-            text: 'מתחילים למדוד בידיים את אורך הסרט של העצבים כדי להחליט אם הוא נמתח עד מוצאי שבת.',
-            correct: false,
-            feedback: "הסרט מתוח לגמרי, אבל משמרת היא לא זמן למדידות דרמטיות."
-          }
-        ]
-      },
-      {
-        emoji: "🤝",
-        title: 'אורח דורש שדרוג בחינם וטוען: "תן לי שדרוג עכשיו, אני והמנכ״ל למדנו יחד בגן חובה והוא חייב לי טובה!"',
-        desc: "אין שום אישור לשדרוג חינם, והדרישה מלווה בפרצוף מתנשא שמעורר חשק לקפוץ עם סרט.",
-        options: [
-          {
-            text: 'בודקים אם קיים נוהל/אישור לשדרוגים ומפנים בנימוס למנהל/ת המשמרת או למדיניות השדרוגים הרשמית.',
-            correct: true,
-            feedback: "נקי, חכם ובלי ליפול לפרובוקציות. תמיד עובדים לפי ההרשאות והנהלים."
-          },
-          {
-            text: 'שואלים אותו איזה צבע גואש הוא הכי אהב בגן חובה ומציעים לו מדבקה של כוכב במקום שדרוג.',
-            correct: false,
-            feedback: "עוקצני ומדויק, רק עלול להדליק עוד יותר את האורח."
-          },
-          {
-            text: 'מדמיינים סרט מצויר שבו הוא עף מהלובי על כנפי הגן חובה, וחוזרים לחייך בנימוס.',
-            correct: false,
-            feedback: "הדמיון עבד שעות נוספות, העיקר שהחיוך נשמר מול הדלפק."
-          }
-        ]
-      },
-
+    const progressBar = document
